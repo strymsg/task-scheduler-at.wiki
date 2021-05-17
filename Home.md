@@ -33,6 +33,9 @@ stack:
     ```
     - The database is going to be named **sonar** 
     - Postgres is listening on port **5432** within the container
+    - Credentials:
+        - user: sonar
+        - password: sonar
 
 3. Create and run a docker container for SonarQube:
     ```
@@ -47,9 +50,9 @@ stack:
     sonarqube:8.9.0-community
     ```      
     - SonarQube is listening on port **9000**
-    - Default credentialas are:
+    - Default credentials are:
         - user: admin
         - password: admin
-
+    - IP: [Host IP]:9000
 
 
