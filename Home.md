@@ -22,7 +22,7 @@ stack:
     ```
     docker network create --attachable atnet
     ```
-2. We need to create a docker container for Postgres Database with which SonarQube will interact:
+2. Create and run a docker container for Postgres Database with which SonarQube will interact:
     ```
     docker run -d --name sonardb \
     --network atnet --restart always \
@@ -34,7 +34,7 @@ stack:
     - The database is going to be named **sonar** 
     - Postgres is listening on port **5432** within the container
 
-3. Create a docker container for SonarQube:
+3. Create and run a docker container for SonarQube:
     ```
     docker run -d --name sonarqube \
     --network atnet -p 9000:9000 \
