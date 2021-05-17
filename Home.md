@@ -26,7 +26,7 @@ stack:
     ```
     docker run -d --name sonardb \
     --network atnet --restart always \
-    -e POSTGRES_USER=sonar -e POSTGRES_PASSWORD=sonar \
+    -e POSTGRES_USER=sonar -e POSTGRES_PASSWORD=sonaradmin \
     -v ~/postgresql:/var/lib/postgresql
     -v ~/postgresql_data:/var/lib/postgresql/data \
     postgres:12.1-alpine
@@ -35,7 +35,7 @@ stack:
     - Postgres is listening on port **5432** within the container
     - Credentials:
         - user: sonar
-        - password: sonar
+        - password: sonaradmin
 
 3. Create and run a docker container for SonarQube:
     ```
