@@ -1,6 +1,4 @@
-# Task-scheduler-at wiki
-
-## Project overview
+# 1. Project overview
 
 A web app to execute tasks, up to now it is possible to execute the following:
 
@@ -9,9 +7,9 @@ A web app to execute tasks, up to now it is possible to execute the following:
 
 Thorugh api requests, a user sends parameters for the app to execute them, register its results, and return it back to the user. It uses a mongo DB database and redis.
 
-## Application
+# 2. Application
 
-stack:
+## 2.1 stack
 
   - OS: GNU/Linux ubuntu or debian
   - Docker containers
@@ -19,17 +17,37 @@ stack:
     - redis
     - mongo
 
-## Infrastructure Diagram
+## 2.2 Class Diagram
+
+![task-manager.jpg](https://github.com/strymsg/task-scheduler-at/blob/devops/Dockerize/docs/task-manager.jpg)
+
+## 2.3 Endpoints
+
+Running the app endpoints can be reviewed at http://localhost:5000/swagger-ui/.
+
+# 3. Infrastructure 
+
+![Class diagram](https://github.com/strymsg/task-scheduler-at/blob/devops/Dockerize/docs/Infraestructure-diagram.jpg)
+
+## 3.1 Stack
+
+- OS: GNU/Linux ubuntu
+- Docker
+
+## 3.2 Diagram
 
 ![https://github.com/strymsg/task-scheduler-at/blob/devops/Dockerize/docs/Infraestructure-diagram.jpg](https://github.com/strymsg/task-scheduler-at/blob/devops/Dockerize/docs/Infraestructure-diagram.jpg)
 
-## Infraestructure services
-
-### Jenkins
+## 3.3 Jenkins server
 
 This will be used to execute pipelines.
 
-##### Run and build the container
+- IP: 10.28.108.154
+- PORT: 8080
+- user: admin
+- Volumes: Bind mounts at`~/docker-volumes/jenkins ~/docker-volumes/jenkins_docker_certs`.
+
+##### Run and build the server
 
 Following: [sudo apt update](https://www.jenkins.io/doc/book/installing/docker/)
 
@@ -77,7 +95,21 @@ Now running the docker container:
   myjenkins-blueocean:1.1 
 ```
 
-#### nexus3
+### 3.4 nexus3
+
+- IP: 10.28.108.154
+- PORT: 8080
+- user: admin
+- Volumes: Bind mounts at `~/docker-volumes/jenkins ~/docker-volumes/jenkins_docker_certs`.
+
+##### How to run the nexus server
+
+ - IP: 10.28.108.154
+ - PORTS: 8089 (WEB UI)
+   - docker-private: http 8083
+   - docker-hub: http (proxy)
+   - docker-group: http 8082
+ - Volumes: Bind mounts at `~/docker-volumes/nexus3:/nexus-data ~/docker-volumes/nexus3:/nexus3`
 
 Create ~/docker-volumes/nexus3 repository
 
@@ -89,8 +121,7 @@ Running exposing 3 ports in order to serve 3 registries to use for the devops pr
 docker run -d -p 8089:8081 -p 8083:8083 -p 8082:8082 --name nexus -v ~/docker-volumes/nexus3:/nexus-data sonatype/nexus3
 ```
 
-
-#### SonarQube
+### 3.5 SonarQube
 
 1. Create a network (mode bridge) in docker:
     ```
@@ -129,8 +160,12 @@ docker run -d -p 8089:8081 -p 8083:8083 -p 8082:8082 --name nexus -v ~/docker-vo
         - password: admin
     - IP: [Host IP]:9000
 
+### 3.6 Sonar Scanner
 
+Used to scan the project and report it to sonarqube server
 
-### Application 
+After created user and generated token in the sonarqube server, the sonar scanner can be run from the same host machine after donwloaded the sonar-scanner binary:
 
-Python3, flask microframework.
+```
+./sonar-scanner -Dsonar.projectKey=task-scheduler-at -Dsonar.sources=/home/ubuntu/prog102-AT-projects/task-scheduler-at   -Dsonar.host.url=http://localhost:9000   -Dsonar.login={token}
+```
