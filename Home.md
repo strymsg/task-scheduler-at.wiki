@@ -151,9 +151,12 @@ docker run -d -p 8081:8081 -p 8083:8083 -p 8082:8082 --name nexus \
 
 Then configure the nexus admin UI, add repositories and blobs storage for this case:
 
-  - `docker-group`: port 8082
-  - `docker-private`: port 8083
-
+  - `docker-group`: 
+    - port 8082
+    - type: group to host docker images
+  - `docker-private`: 
+    - port 8083
+    - type: stored repository for packages
 
 As it is not a https secure connection, we must tell docker to accept those connections. 
 Edit/create `/etc/docker/daemon.json` and add:
