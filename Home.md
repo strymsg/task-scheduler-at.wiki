@@ -1,6 +1,23 @@
+## Table of contents
+
+- [1. Project overview](#1-project-overview)
+- [2. Application](#2-application)
+  - [2.1 stack](#21-stack)
+  - [2.2 Class Diagram](#22-class-diagram)
+  - [2.3 Endpoints](#23-endpoints)
+- [3. Infrastructure](#3-infrastructure)
+  - [3.1 Stack](#31-stack)
+  - [3.2 Diagram](#32-diagram)
+  - [3.3 Jenkins server](#33-jenkins-server)
+    - [Run and build the server](#run-and-build-the-server)
+  - [3.4 sonatype/nexus3](#34-sonatypenexus3)
+    - [How to run the nexus server](#how-to-run-the-nexus-server)
+  - [3.5 SonarQube](#35-sonarqube)
+  - [3.6 Sonar Scanner](#36-sonar-scanner)
+  
 # 1. Project overview
 
-A web app that can execute sent by a user through http api requests. There are two types of task that can be sent:
+A web app that can execute sent by a user through http api requests. There are two types of tasks that can be sent:
 
   - API request tasks: These tasks recieve parameters and let the server act as a HTTP client, parameters recieved are:
     - url
@@ -60,7 +77,7 @@ This will be used to execute pipelines.
 - user: admin
 - Volumes: Bind mounts at`~/docker-volumes/jenkins ~/docker-volumes/jenkins_docker_certs`.
 
-##### Run and build the server
+### Run and build the server
 
 Following: [sudo apt update](https://www.jenkins.io/doc/book/installing/docker/)
 
@@ -108,14 +125,14 @@ Now running the docker container:
   myjenkins-blueocean:1.1 
 ```
 
-### 3.4 sonatype/nexus3
+## 3.4 sonatype/nexus3
 
 - IP: 10.28.108.154
 - PORT: 8081
 - user: admin
 - Volumes: Bind mounts at `~/docker-volumes/nexus3`.
 
-##### How to run the nexus server
+### How to run the nexus server
 
  - IP: 10.28.108.154
  - PORTS: 8081 (WEB UI)
@@ -156,7 +173,7 @@ DOCKER_OPTS="--config-file=/etc/docker/daemon.json"
 Then restart the docker daemon `sudo service docker restart`.
 After that start the docker container created for nexus.
 
-### 3.5 SonarQube
+## 3.5 SonarQube
 
 1. Create a network (mode bridge) in docker:
    
@@ -198,7 +215,7 @@ After that start the docker container created for nexus.
         - password: admin
     - IP: [Host IP]:9000
 
-### 3.6 Sonar Scanner
+## 3.6 Sonar Scanner
 
 Used to scan the project and report it to sonarqube server
 
