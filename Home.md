@@ -17,22 +17,19 @@
   
 # 1. Project overview
 
-A web app that can execute sent by a user through HTTP API requests. There are two types of tasks that can be sent:
+A web app that can execute tasks sent by a user through HTTP API requests. There are two types of tasks that can be executed:
 
-  - API request tasks: These tasks receive parameters and let the server act as an HTTP client, parameters received are:
+  - API request tasks: These tasks receive parameters and let the server act as an HTTP client performing and http request given the parameters:
     - URL
     - http_method
     - body
     - authorization token
-  - DB tasks: To execute a query on a database either Redis or MongoDB
+  - DB tasks: To execute a query on a database either Redis or MongoDB, makes the server perform a query on the database given the parameters:
     - query type to make CRUD operations: insert, get, delete and update 
     - database host
     - database port
     - database user and password
     - key (in case of Redis)
-
-> All executions (tasks) results are stored in a Mongo database and its details can be seen using API requests.
-
 # 2. Application
 
 ## 2.1 stack
