@@ -17,21 +17,21 @@
   
 # 1. Project overview
 
-A web app that can execute sent by a user through http api requests. There are two types of tasks that can be sent:
+A web app that can execute sent by a user through HTTP API requests. There are two types of tasks that can be sent:
 
-  - API request tasks: These tasks recieve parameters and let the server act as a HTTP client, parameters recieved are:
-    - url
+  - API request tasks: These tasks receive parameters and let the server act as an HTTP client, parameters received are:
+    - URL
     - http_method
     - body
     - authorization token
-  - DB tasks: To execute a query on a database either redis or mongodb
+  - DB tasks: To execute a query on a database either Redis or MongoDB
     - query_type
     - database host
     - database port
     - database user and password
-    - key (in case of redis)
+    - key (in case of Redis)
 
-> All executions (tasks) results are stored in a mongo database and its details can be seen using api requests.
+> All executions (tasks) results are stored in a Mongo database and its details can be seen using API requests.
 
 # 2. Application
 
@@ -145,7 +145,7 @@ Create `~/docker-volumes/nexus3` directory
 
 Exposed and accessible through port `http://localhost:8081`
 
-Running exposing 3 ports in order to serve 3 registries to use for the devops project.
+Running exposing 3 ports in order to serve 3 registries to use for the DevOps project.
 
 ```
 docker run -d -p 8081:8081 -p 8083:8083 -p 8082:8082 --name nexus \
@@ -171,7 +171,7 @@ DOCKER_OPTS="--config-file=/etc/docker/daemon.json"
 ```
 
 Then restart the docker daemon `sudo service docker restart`.
-After that start the docker container created for nexus.
+After that start, the docker container created for nexus.
 
 ## 3.5 SonarQube
 
@@ -219,7 +219,7 @@ After that start the docker container created for nexus.
 
 Used to scan the project and report it to sonarqube server
 
-After created user and generated token in the sonarqube server, the sonar scanner can be run from the same host machine after donwloaded the sonar-scanner binary:
+After created user and generated token in the sonarqube server, the sonar scanner can be run from the same host machine after downloaded the sonar-scanner binary:
 
 ```
 ./sonar-scanner -Dsonar.projectKey=task-scheduler-at -Dsonar.sources=/home/ubuntu/prog102-AT-projects/task-scheduler-at   -Dsonar.host.url=http://localhost:9000   -Dsonar.login={token}
