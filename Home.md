@@ -1,11 +1,20 @@
 # 1. Project overview
 
-A web app to execute tasks, up to now it is possible to execute the following:
+A web app that can execute sent by a user through http api requests. There are two types of task that can be sent:
 
-- API Request tasks
-- DB tasks (redis)
+  - API request tasks: These tasks recieve parameters and let the server act as a HTTP client, parameters recieved are:
+    - url
+    - http_method
+    - body
+    - authorization token
+  - DB tasks: To execute a query on a database either redis or mongodb
+    - query_type
+    - database host
+    - database port
+    - database user and password
+    - key (in case of redis)
 
-Thorugh api requests, a user sends parameters for the app to execute them, register its results, and return it back to the user. It uses a mongo DB database and redis.
+All executions (tasks) results are stored in a mongo database and its details can be seen using api requests.
 
 # 2. Application
 
@@ -14,6 +23,9 @@ Thorugh api requests, a user sends parameters for the app to execute them, regis
   - OS: GNU/Linux ubuntu or debian
   - Docker containers
     - python
+      - flask web framework
+      - pytest, unittest and coverage
+      - package building
     - redis
     - mongo
 
@@ -27,12 +39,13 @@ Running the app endpoints can be reviewed at http://localhost:5000/swagger-ui/.
 
 # 3. Infrastructure 
 
-![Class diagram](https://github.com/strymsg/task-scheduler-at/blob/devops/Dockerize/docs/Infraestructure-diagram.jpg)
-
 ## 3.1 Stack
 
 - OS: GNU/Linux ubuntu
-- Docker
+- Docker containers
+  - Jenkins server
+  - sonatype/nexus docker repository
+  - sonarqube for code static analysis
 
 ## 3.2 Diagram
 
