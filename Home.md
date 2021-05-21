@@ -124,12 +124,13 @@ Now running the docker container:
 
 ## 3.4 sonatype/nexus3
 
-- IP: 10.28.108.154
+- IP: 10.28.108.180
 - PORT: 8081
 - user: admin
-- Volumes: Bind mounts at `~/docker-volumes/nexus3`.
 
 ### How to run the nexus server
+
+For this example
 
  - IP: 10.28.108.154
  - PORTS: 8081 (WEB UI)
