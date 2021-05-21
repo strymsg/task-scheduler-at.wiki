@@ -25,7 +25,7 @@ A web app that can execute sent by a user through HTTP API requests. There are t
     - body
     - authorization token
   - DB tasks: To execute a query on a database either Redis or MongoDB
-    - query_type
+    - query type to make CRUD operations: insert, get, delete and update 
     - database host
     - database port
     - database user and password
