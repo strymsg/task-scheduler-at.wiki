@@ -14,7 +14,7 @@ A web app that can execute sent by a user through http api requests. There are t
     - database user and password
     - key (in case of redis)
 
-All executions (tasks) results are stored in a mongo database and its details can be seen using api requests.
+> All executions (tasks) results are stored in a mongo database and its details can be seen using api requests.
 
 # 2. Application
 
@@ -35,7 +35,7 @@ All executions (tasks) results are stored in a mongo database and its details ca
 
 ## 2.3 Endpoints
 
-Running the app endpoints can be reviewed at http://localhost:5000/swagger-ui/.
+Running the app endpoints can be reviewed at `http://localhost:5000/swagger-ui/`
 
 # 3. Infrastructure 
 
@@ -108,39 +108,64 @@ Now running the docker container:
   myjenkins-blueocean:1.1 
 ```
 
-### 3.4 nexus3
+### 3.4 sonatype/nexus3
 
 - IP: 10.28.108.154
-- PORT: 8080
+- PORT: 8081
 - user: admin
-- Volumes: Bind mounts at `~/docker-volumes/jenkins ~/docker-volumes/jenkins_docker_certs`.
+- Volumes: Bind mounts at `~/docker-volumes/nexus3`.
 
 ##### How to run the nexus server
 
  - IP: 10.28.108.154
- - PORTS: 8089 (WEB UI)
+ - PORTS: 8081 (WEB UI)
    - docker-private: http 8083
    - docker-hub: http (proxy)
    - docker-group: http 8082
  - Volumes: Bind mounts at `~/docker-volumes/nexus3:/nexus-data ~/docker-volumes/nexus3:/nexus3`
 
-Create ~/docker-volumes/nexus3 repository
+Create `~/docker-volumes/nexus3` directory
 
-Exposed and accesible through port 8089
+Exposed and accessible through port `http://localhost:8081`
 
 Running exposing 3 ports in order to serve 3 registries to use for the devops project.
 
 ```
-docker run -d -p 8089:8081 -p 8083:8083 -p 8082:8082 --name nexus -v ~/docker-volumes/nexus3:/nexus-data sonatype/nexus3
+docker run -d -p 8081:8081 -p 8083:8083 -p 8082:8082 --name nexus \
+       -v ~/docker-volumes/nexus3:/nexus-data sonatype/nexus3
 ```
+
+Then configure the nexus admin UI, add repositories and blobs storage for this case:
+
+  - `docker-private`: port 8082
+  - `docker-group`: port 8083
+
+As it is not a https secure connection, we must tell docker to accept those connections. 
+Edit/create `/etc/docker/daemon.json` and add:
+
+```json
+{ "insecure-registries":["10.28.108.154:8081", "10.28.108.154:8082", "10.28.108.154:8083"] } 
+```
+
+Now edit /etc/default/docker and add:
+
+```
+DOCKER_OPTS="--config-file=/etc/docker/daemon.json"
+```
+
+Then restart the docker daemon `sudo service docker restart`.
+After that start the docker container created for nexus.
 
 ### 3.5 SonarQube
 
 1. Create a network (mode bridge) in docker:
+   
     ```
     docker network create --attachable atnet
     ```
+   
 2. Create and run a docker container for Postgres Database with which SonarQube will interact:
+   
     ```
     docker run -d --name sonardb \
     --network atnet --restart always \
