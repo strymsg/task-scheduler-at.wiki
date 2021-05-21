@@ -175,6 +175,9 @@ After that start, the docker container created for nexus.
 
 ## 3.5 SonarQube
 
+A tool that provides us to perform static code analysis to improve the code quality of our Project.
+For optimal performance, the SonarQube server and database (in our case We use Postgresql) should be installed on separate hosts, and the server host should be dedicated. The server and database hosts should be located in the same network.
+
 1. Create a network (mode bridge) in docker:
    
     ```
