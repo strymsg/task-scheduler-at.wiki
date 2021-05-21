@@ -27,9 +27,10 @@ A web app that can execute tasks sent by a user through HTTP API requests. There
   - DB tasks: To execute a query on a database either Redis or MongoDB, makes the server perform a query on the database given the parameters:
     - query type to make CRUD operations: insert, get, delete and update 
     - database host
+    - database name
     - database port
     - database user and password
-    - key (in case of Redis)
+    - query details
 # 2. Application
 
 ## 2.1 stack
