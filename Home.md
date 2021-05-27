@@ -228,5 +228,8 @@ Used to scan the project and report it to sonarqube server
 After created user and generated token in the sonarqube server, the sonar scanner can be run from the same host machine after downloaded the sonar-scanner binary:
 
 ```
-./sonar-scanner -Dsonar.projectKey=task-scheduler-at -Dsonar.sources=/home/ubuntu/prog102-AT-projects/task-scheduler-at   -Dsonar.host.url=http://localhost:9000   -Dsonar.login={token}
+./sonar-scanner -Dsonar.projectKey=task-scheduler-at \
+       -Dsonar.sources=/home/ubuntu/prog102-AT-projects/task-scheduler-at \
+       -Dsonar.host.url=http://localhost:9000   -Dsonar.login={token} \
+       -Dsonar.python.coverage.reportPaths=coverage.xml
 ```
