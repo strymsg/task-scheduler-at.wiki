@@ -237,3 +237,5 @@ After created user and generated token in the sonarqube server, the sonar scanne
 
 # 4. CI/CD Flow
 
+
+![https://github.com/strymsg/task-scheduler-at/blob/develop/docs/ci--cd-flow.jpg](https://github.com/strymsg/task-scheduler-at/blob/develop/docs/ci--cd-flow.jpg)
