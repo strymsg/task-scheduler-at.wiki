@@ -14,7 +14,7 @@
     - [How to run the nexus server](#how-to-run-the-nexus-server)
   - [3.5 SonarQube](#35-sonarqube)
   - [3.6 Sonar Scanner](#36-sonar-scanner)
-- [4. CI/CD Flow](#4-ci-cd-flow)
+- [4. ci/cd Flow](#4-ci-cd-flow)
   
 # 1. Project overview
 
@@ -235,6 +235,6 @@ After created user and generated token in the sonarqube server, the sonar scanne
        -Dsonar.python.coverage.reportPaths=coverage.xml
 ```
 
-# 4. CI/CD Flow
+# 4. ci/cd Flow
 
 - Reg
